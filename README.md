@@ -85,7 +85,7 @@ Qt 的 `QString` / `QByteArray` formatter 是 header-only 的（源码里的 `w_
     {
       "kind": "git",
       "repository": "https://github.com/feng9201/vcpkg-registrys.git",
-      "baseline": "75e0fa17317e43bd6e62d9cfb0e5d21554fa3b6c",
+      "baseline": "5ff39f2e0961681426f1df52009b0bde490bd410",
       "packages": ["log-cpp"]
     }
   ]
@@ -130,7 +130,7 @@ int main() {
 # vcpkg 使用 mtpool 1.0.0 的配置示例
 
 源码：https://github.com/feng9201/mtPool  
-当前 baseline：`1.0.0#3`（version 1.0.0，port-version 3）。进程级 C++17 线程池；延迟任务和动态库都是可选 feature，默认都不开。
+当前 baseline：`1.0.0#4`（version 1.0.0，port-version 4）。进程级 C++17 线程池；延迟任务和动态库都是可选 feature，默认都不开。
 
 ## port 号（port-version）
 
@@ -142,6 +142,7 @@ vcpkg 里版本显示为 `1.0.0#1`，`#` 后面的数字就是 port-version：�
 | `1.0.0#1` | Shutdown 丢弃未到期任务并唤醒等待者；`WaitUntilIdle` 去掉轮询；Cancel 立即唤醒调度，被取消/丢弃任务的 future 抛 `broken_promise` |
 | `1.0.0#2` | 延迟回调里调 `Shutdown()` / `WaitUntilIdle()` 立即抛 `std::logic_error`（debug 下 assert + stderr 日志），不再死锁 |
 | `1.0.0#3` | `ActiveCount()` 改 O(1) 计数；修复「`WaitUntilIdle` 等待中 Cancel 不及时唤醒」 |
+| `1.0.0#4` | 延迟调度改为每个空闲序列仅保留一个全局队首索引；新增 runner/工作池容量限制与耗时统计；补充回归测试与性能复测文档 |
 
 不指定时默认装 baseline 指向的最新 port-version。要钉旧版用 `overrides`：
 
@@ -212,7 +213,7 @@ vcpkg 里版本显示为 `1.0.0#1`，`#` 后面的数字就是 port-version：�
     {
       "kind": "git",
       "repository": "https://github.com/feng9201/vcpkg-registrys.git",
-      "baseline": "75e0fa17317e43bd6e62d9cfb0e5d21554fa3b6c",
+      "baseline": "5ff39f2e0961681426f1df52009b0bde490bd410",
       "packages": ["mtpool"]
     }
   ]
@@ -280,7 +281,7 @@ int main() {
     {
       "kind": "git",
       "repository": "https://github.com/feng9201/vcpkg-registrys.git",
-      "baseline": "75e0fa17317e43bd6e62d9cfb0e5d21554fa3b6c",
+      "baseline": "5ff39f2e0961681426f1df52009b0bde490bd410",
       "packages": ["ffmpeg"]
     }
   ]
