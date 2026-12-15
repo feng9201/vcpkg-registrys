@@ -1,7 +1,7 @@
 vcpkg_from_git(
     OUT_SOURCE_PATH SOURCE_PATH
     URL https://github.com/feng9201/mtPool
-    REF 14311d4959382938840e88781b25a07812714e4f
+    REF af87c55a9c59c42d38c3cbccfc23117e4a50061a
 )
 
 vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS
