@@ -1,7 +1,7 @@
 vcpkg_from_git(
     OUT_SOURCE_PATH SOURCE_PATH
     URL https://github.com/feng9201/mttool
-    REF 84679622a3f1b467fba85726e9995c2eccab57de
+    REF 31222e49af103f215aa806b0c1087de21ca3f0a5
 )
 
 set(ENABLE_EVENTPP OFF)
